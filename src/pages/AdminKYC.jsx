@@ -4,7 +4,7 @@
 
 import { useState, useEffect } from 'react'
 import { influencersAPI, campaignsAPI, missionsAPI, agentsAPI, kycAPI, payoutsAPI, ragAPI, notificationsAPI } from '../api/client'
-import { StatCard, Panel, Badge, Spinner, EmptyState, Avatar, FraudBadge, EngagementPill, PlatformIcon, ProgressBar } from '../components/ui'
+import { StatCard, Panel, Badge, Spinner, EmptyState, Avatar, FraudBadge, EngagementPill, PlatformIcon, ProgressBar, PasswordInput } from '../components/ui'
 import useAuthStore from '../hooks/useAuthStore'
 import toast from 'react-hot-toast'
 import { RefreshCw, Plus, Upload, CheckCircle, XCircle, Eye, Play, Target, IndianRupee, Bell, IdCard, FolderArchive, Landmark, Hourglass, Mail, ClipboardList, Coins, Megaphone, Users, ShieldAlert, MessageSquare, Search, CreditCard, Lock, FileText, X } from 'lucide-react'
@@ -174,10 +174,10 @@ export function AdminKYC() {
               The password is verified server-side and is not stored.
             </p>
             <label className="text-xs text-muted block mb-1.5">Password</label>
-            <input
-              type="password"
+            <PasswordInput
               autoFocus
-              className="input w-full mb-4 text-sm"
+              wrapperClassName="mb-4"
+              className="text-sm"
               value={viewPassword}
               onChange={e => setViewPassword(e.target.value)}
               onKeyDown={e => { if (e.key === 'Enter') confirmView() }}

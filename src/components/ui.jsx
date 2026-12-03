@@ -1,4 +1,4 @@
-import { Loader2, Inbox, Instagram, Youtube, Facebook, Globe, ChevronDown } from 'lucide-react'
+import { Loader2, Inbox, Instagram, Youtube, Facebook, Globe, ChevronDown, Eye, EyeOff } from 'lucide-react'
 import { useState, useEffect, useRef } from 'react'
 import clsx from 'clsx'
 
@@ -185,4 +185,26 @@ export const MultiSelectDropdown = ({ options, selected, onChange, placeholder =
     </div>
   );
 };
+
+export function PasswordInput({ className = '', wrapperClassName = '', ...props }) {
+  const [visible, setVisible] = useState(false)
+  return (
+    <div className={clsx('relative', wrapperClassName)}>
+      <input
+        {...props}
+        type={visible ? 'text' : 'password'}
+        className={clsx('input w-full pr-10', className)}
+      />
+      <button
+        type="button"
+        onClick={() => setVisible(v => !v)}
+        aria-label={visible ? 'Hide password' : 'Show password'}
+        title={visible ? 'Hide password' : 'Show password'}
+        className="absolute inset-y-0 right-0 flex items-center px-3 text-muted hover:text-text transition-colors"
+      >
+        {visible ? <EyeOff size={16} /> : <Eye size={16} />}
+      </button>
+    </div>
+  )
+}
 

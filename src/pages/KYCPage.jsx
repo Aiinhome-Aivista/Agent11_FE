@@ -4,7 +4,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { influencersAPI, campaignsAPI, missionsAPI, agentsAPI, kycAPI, payoutsAPI, ragAPI, notificationsAPI } from '../api/client'
-import { StatCard, Panel, Badge, Spinner, EmptyState, Avatar, FraudBadge, EngagementPill, PlatformIcon, ProgressBar } from '../components/ui'
+import { StatCard, Panel, Badge, Spinner, EmptyState, Avatar, FraudBadge, EngagementPill, PlatformIcon, ProgressBar, PasswordInput } from '../components/ui'
 import useAuthStore from '../hooks/useAuthStore'
 import toast from 'react-hot-toast'
 import { RefreshCw, Plus, Upload, CheckCircle, XCircle, Eye, Play, Target, IndianRupee, Bell, IdCard, FolderArchive, Landmark, Hourglass, Mail, ClipboardList, Coins, Megaphone, Users, ShieldAlert, MessageSquare, Search, Lock, AlertCircle } from 'lucide-react'
@@ -103,9 +103,9 @@ export function KYCPage() {
               <span className="text-text truncate ml-3">{pendingUpload.file?.name}</span>
             </div>
             <label className="text-xs text-muted block mb-1.5">Your account password</label>
-            <input
-              type="password"
-              className="input w-full mb-4 text-sm"
+            <PasswordInput
+              wrapperClassName="mb-4"
+              className="text-sm"
               autoFocus
               value={password}
               onChange={e => setPassword(e.target.value)}

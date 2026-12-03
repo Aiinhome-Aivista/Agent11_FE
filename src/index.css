@@ -71,6 +71,10 @@
   .btn-primary { @apply bg-accent text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-opacity-90 transition-colors disabled:opacity-50; }
   .btn-ghost { @apply bg-transparent text-muted border border-border px-4 py-2 rounded-lg text-sm font-medium hover:bg-highlight hover:text-text transition-colors; }
   .input { @apply bg-bg-3 border border-border rounded-lg px-3 py-2 text-sm text-text placeholder-muted outline-none focus:border-accent transition-colors; }
+  input[type="password"]::-ms-reveal,
+  input[type="password"]::-ms-clear {
+    display: none;
+  }
   select.input {
     @apply appearance-none pr-10 cursor-pointer;
     background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%2364748b' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");

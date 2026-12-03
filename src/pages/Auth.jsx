@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom'
 import { authAPI } from '../api/client'
 import useAuthStore from '../hooks/useAuthStore'
 import toast from 'react-hot-toast'
-import { Spinner, MultiSelectDropdown } from '../components/ui'
+import { Spinner, MultiSelectDropdown, PasswordInput } from '../components/ui'
 
 export function LoginPage() {
   const [email, setEmail] = useState('')
@@ -47,7 +47,7 @@ export function LoginPage() {
             </div>
             <div>
               <label className="text-xs text-muted block mb-1.5">Password</label>
-              <input className="input w-full" type="password" placeholder="••••••••" value={password} onChange={e => setPassword(e.target.value)} required />
+              <PasswordInput placeholder="••••••••" value={password} onChange={e => setPassword(e.target.value)} required />
             </div>
             <button className="btn-primary w-full py-2.5 flex items-center justify-center gap-2" disabled={loading}>
               {loading && <Spinner size={16} />}
@@ -123,7 +123,7 @@ export function RegisterPage() {
             </div>
             <div>
               <label className="text-xs text-muted block mb-1.5">Password</label>
-              <input className="input w-full" type="password" placeholder="Min 8 characters" value={form.password} onChange={set('password')} required />
+              <PasswordInput placeholder="Min 8 characters" value={form.password} onChange={set('password')} required />
             </div>
             <div>
               <div className="flex items-center justify-between mb-1.5">
